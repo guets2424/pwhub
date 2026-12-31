@@ -1,18 +1,17 @@
 {
-  "name": "PWHub — tubes en streaming",
+  "id": "./",
+  "name": "PWHub — Espace personnel",
   "short_name": "PWHub",
-  "description": "Regroupe les vidéos des principaux sites en streaming, par catégories.",
+  "description": "Interface locale et personnalisable",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0e0b14",
-  "theme_color": "#0e0b14",
+  "background_color": "#111522",
+  "theme_color": "#111522",
   "lang": "fr",
-  "dir": "ltr",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ]
 }

@@ -1,81 +1,88 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0b14">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PWHub">
-<meta name="color-scheme" content="dark light">
-<title>PWHub — les tubes en un seul endroit</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111522">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PWHub">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>PWHub — Espace personnel</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-
-<header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true">▶</span> PWHub</div>
-  <button id="installBtn" class="ghost" hidden>Installer</button>
-</header>
-
-<main>
-  <section id="searchView" class="view">
-    <form id="searchForm" class="search" autocomplete="off">
-      <input id="q" type="search" enterkeyhint="search" placeholder="Rechercher une vidéo, une actrice…" aria-label="Rechercher">
-      <button type="submit" class="primary">OK</button>
-    </form>
-
-    <nav id="siteTabs" class="tabs" aria-label="Sites"></nav>
-
-    <h2 class="h">Recherches récentes</h2>
-    <div id="recentSearches" class="chips"></div>
-
-    <h2 class="h">Catégories</h2>
-    <div id="cats" class="grid"></div>
-
-    <h2 class="h">Lire une vidéo</h2>
-    <form id="urlForm" class="search" autocomplete="off">
-      <input id="urlInput" type="url" inputmode="url" enterkeyhint="go" placeholder="Coller le lien d'une vidéo…" aria-label="Lien de la vidéo">
-      <button type="submit" class="primary">Lire</button>
-    </form>
-    <p class="hint">Le lien d'une vidéo d'un des 5 sites s'ouvre dans le lecteur intégré.</p>
-
-    <h2 class="h">Surprise</h2>
-    <div class="chips">
-      <button type="button" class="chip surprise">🎲 Aléatoire partout</button>
+  <a class="skip" href="#content">Aller au contenu</a>
+  <header class="header">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">P</span><strong>PWHub</strong></a>
+    <div class="header-actions">
+      <span class="connection" id="connection"><span class="dot"></span><span id="connectionText">Connexion</span></span>
+      <button id="install" type="button" hidden>Installer</button>
     </div>
-  </section>
-
-  <section id="favView" class="view" hidden>
-    <h2 class="h">Favoris</h2>
-    <div id="favList" class="list"></div>
-    <h2 class="h">Historique</h2>
-    <div id="histList" class="list"></div>
-  </section>
-</main>
-
-<nav class="tabbar" aria-label="Navigation">
-  <button type="button" class="tabbtn on" data-tab="search"><span>⌕</span>Explorer</button>
-  <button type="button" class="tabbtn" data-tab="fav"><span>★</span>Favoris</button>
-</nav>
-
-<div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
-  <div class="pbar">
-    <button type="button" id="closePlayer" class="ghost">✕</button>
-    <div id="ptitle" class="ptitle"></div>
-    <button type="button" id="favBtn" class="ghost">☆</button>
+  </header>
+  <div class="layout">
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#home" data-view="home"><span aria-hidden="true">⌂</span>Accueil</a>
+      <a href="#categories" data-view="categories"><span aria-hidden="true">▦</span>Catégories</a>
+      <a href="#settings" data-view="settings"><span aria-hidden="true">⚙</span>Réglages</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      <section id="home" data-panel>
+        <div class="hero">
+          <div><p class="eyebrow">Espace personnel</p><h1>Bienvenue sur PWHub</h1><p>Une base d’application locale, légère et personnalisable.</p><a class="primary" href="#settings">Personnaliser</a></div>
+          <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="tile t1"></div><div class="tile t2"></div><div class="tile t3"></div></div>
+        </div>
+        <h2>Mon espace</h2>
+        <div class="cards">
+          <a class="card shortcut" href="#categories"><span class="symbol" aria-hidden="true">▦</span><strong>Catégories</strong><span>Organiser des libellés locaux</span><span class="arrow" aria-hidden="true">›</span></a>
+          <a class="card shortcut" href="#settings"><span class="symbol" aria-hidden="true">⚙</span><strong>Apparence</strong><span>Thème, densité, préférences</span><span class="arrow" aria-hidden="true">›</span></a>
+          <a class="card shortcut" href="#settings"><span class="symbol" aria-hidden="true">◇</span><strong>Données locales</strong><span>Stockage et réinitialisation</span><span class="arrow" aria-hidden="true">›</span></a>
+        </div>
+        <h2>État de l’application</h2>
+        <div class="card status-card"><div><strong>Mode hors ligne</strong><p id="offlineStatus">Préparation du cache local…</p></div><span class="status-icon" aria-hidden="true">◎</span></div>
+        <div id="updatePanel" class="card status-card" hidden><div><strong>Mise à jour prête</strong><p>Recharge la nouvelle version lorsqu’elle te convient.</p></div><button id="update" type="button">Actualiser</button></div>
+      </section>
+      <section id="categories" data-panel hidden>
+        <h1>Catégories</h1><p class="intro">Des libellés personnels, sans liens ni contenus externes.</p>
+        <form id="categoryForm" class="card form">
+          <label for="categoryName">Nouvelle catégorie</label>
+          <div class="inline"><input id="categoryName" required maxlength="40" autocomplete="off" placeholder="Ex. Culture"><button class="primary" type="submit">Ajouter</button></div>
+        </form>
+        <p id="categoryCount" class="muted"></p><ul id="categoryList" class="category-list"></ul>
+      </section>
+      <section id="settings" data-panel hidden>
+        <h1>Réglages</h1><p class="intro">Tes préférences restent sur cet appareil.</p>
+        <h2>Apparence</h2>
+        <div class="card settings">
+          <label for="theme">Thème <span>OLED, sombre, clair ou automatique</span></label>
+          <select id="theme"><option value="system">Automatique</option><option value="dark">Sombre</option><option value="oled">OLED</option><option value="light">Clair</option></select>
+          <label for="density">Densité <span>Espacement de l’interface</span></label>
+          <select id="density"><option value="comfortable">Confortable</option><option value="compact">Compacte</option></select>
+        </div>
+        <h2>Stockage local</h2>
+        <div class="card settings">
+          <div><strong>Préférences et catégories</strong><p id="storageStatus">Stockage local</p></div>
+          <button type="button" id="reset" class="danger">Réinitialiser</button>
+        </div>
+        <p class="muted">Aucune synchronisation, aucun compte ni traceur. Les données de cette version ne sont pas chiffrées : évite d’y enregistrer des informations sensibles.</p>
+        <h2>Installation</h2>
+        <div class="card"><strong>Installer la PWA</strong><p id="installHelp">Sur iPhone : Safari → Partager → Sur l’écran d’accueil. Sur PC : utilise le menu d’installation du navigateur s’il est disponible.</p></div>
+        <p class="version">Version 2.0.0-alpha · Base générique</p>
+      </section>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <noscript>Active JavaScript pour accéder aux réglages de cette application.</noscript>
+    </main>
   </div>
-  <div class="stage"><iframe id="pframe" title="Lecteur" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-  <div class="pfoot">
-    <span id="psite" class="muted"></span>
-    <a id="popen" href="#" target="_blank" rel="noopener noreferrer" class="link">Ouvrir sur le site ↗</a>
-  </div>
-</div>
-
-<script src="app.js"></script>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Réinitialiser les données ?</h2>
+    <p>Les préférences et catégories de la v2 seront supprimées de ce navigateur. Les autres données ne seront pas touchées.</p>
+    <form method="dialog" class="inline"><button value="cancel" autofocus>Annuler</button><button class="danger" value="reset">Réinitialiser</button></form>
+  </dialog>
 </body>
 </html>

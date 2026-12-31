@@ -1,39 +1,23 @@
-/* Service worker PWHub : coquille hors-ligne, html en network-first. */
-var CACHE = "pwhub-v1";
-var SHELL = [
-  "./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
-  "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"
-];
-
-self.addEventListener("install", function (event) {
-  event.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })
-  );
+const PREFIX='pwhub-shell:'+self.registration.scope+':';
+const CACHE=PREFIX+'2.0.0-alpha.1';
+const SHELL=['./','index.html','styles.css','app.js','model.mjs','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-512-maskable.png'];
+const allowed=new Set(SHELL.map(path=>new URL(path,self.registration.scope).href));
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))));
 });
-
-self.addEventListener("activate", function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
-  );
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener("fetch", function (event) {
-  var req = event.request;
-  if (req.method !== "GET") return;
-  var isDoc = req.mode === "navigate";
-  if (isDoc) {
-    event.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () { return caches.match("index.html"); })
-    );
-    return;
-  }
-  event.respondWith(
-    caches.match(req).then(function (hit) { return hit || fetch(req); })
-  );
+self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE')event.waitUntil(self.skipWaiting());});
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||!allowed.has(req.url))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const cached=await cache.match(req);
+    return cached || fetch(req);
+  })());
 });
